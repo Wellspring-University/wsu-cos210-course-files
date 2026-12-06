@@ -1,0 +1,44 @@
+{# WSU-COS 210 LabBook | dashboard.html: aggregate usage for staff (Practical 10, CS track) #}
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% macro chart(c, title) %}
+<figure class="chart">
+  <svg viewBox="0 0 {{ c.width }} {{ c.height }}" role="img" aria-label="{{ title }}">
+    <line x1="25" y1="{{ c.base }}" x2="{{ c.width - 5 }}" y2="{{ c.base }}" stroke="#888"/>
+    {% for b in c.bars %}
+      <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.color }}"><title>{{ b.label }}: {{ b.value }}</title></rect>
+      <text x="{{ b.cx }}" y="{{ b.y - 4 }}" text-anchor="middle" font-size="11">{{ b.value }}</text>
+      <text x="{{ b.cx }}" y="{{ c.base + 14 }}" text-anchor="middle" font-size="10">{{ b.label }}</text>
+    {% endfor %}
+  </svg>
+  <figcaption>{{ title }}</figcaption>
+</figure>
+{% endmacro %}
+{% block content %}
+<h1>Laboratory usage</h1>
+{% if total == 0 %}
+<p>No bookings yet. Run <code>flask --app labbook.web synthetic</code> to add synthetic records.</p>
+{% else %}
+<div class="kpis">
+  <div class="kpi"><span>{{ total }}</span>bookings</div>
+  <div class="kpi"><span>{{ hours }}</span>hours booked</div>
+  <div class="kpi"><span>{{ days }}</span>days with bookings</div>
+  <div class="kpi"><span>{{ '%.1f'|format(hours / total) }}</span>hours per booking</div>
+</div>
+<p class="note">{{ first }} to {{ last }}. Totals only: the dashboard never shows who booked.</p>
+<div class="charts">
+  {{ chart(hour_chart, "Bookings in progress at each hour of the day") }}
+  {{ chart(day_chart, "Bookings by day of the week") }}
+</div>
+<h2>Busiest resources</h2>
+<table class="schedule">
+  <thead><tr><th>Resource</th><th>Bookings</th><th>Hours</th><th>Utilisation</th></tr></thead>
+  <tbody>
+  {% for rid, name, n, h, u in by_res[:top] %}
+    <tr><td>{{ name }}</td><td>{{ n }}</td><td>{{ h }}</td><td><span class="meter"><span style="width: {{ [u, 100]|min }}%"></span></span> {{ u }}%</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p><a href="?top=100">Show all resources</a></p>
+{% endif %}
+{% endblock %}

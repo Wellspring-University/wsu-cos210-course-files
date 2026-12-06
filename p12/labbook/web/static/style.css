@@ -1,0 +1,52 @@
+/* WSU-COS 210 LabBook | style.css: one small stylesheet, mobile first (Practical 6; responsive layout checked in Practical 10) */
+:root { --blue: #1F3864; --mid: #2E74B5; --light: #EAF1FB; --orange: #C55A11; --grey: #666; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; color: #222; line-height: 1.45; }
+header.top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .6rem 1rem; background: var(--blue); color: #fff; }
+header.top a, header.top .who, button.link { color: #fff; text-decoration: none; }
+.brand { font-weight: 700; font-size: 1.2rem; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; }
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+footer { text-align: center; color: var(--grey); font-size: .85rem; padding: 2rem 1rem; }
+h1 { color: var(--blue); }
+.cards { display: grid; grid-template-columns: 1fr; gap: .8rem; }
+.card { border: 1px solid #ccd; border-left: 6px solid var(--mid); border-radius: 6px; padding: .6rem .9rem; }
+.card.room { border-left-color: var(--blue); } .card.kit { border-left-color: var(--orange); }
+.card h2 { font-size: 1.05rem; margin: .2rem 0; } .card p { margin: .2rem 0; } .id { color: var(--grey); font-size: .8rem; }
+.tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--grey); }
+table.schedule { width: 100%; border-collapse: collapse; }
+.schedule th, .schedule td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #dde; }
+.schedule thead { background: var(--light); }
+ul.free { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
+ul.free a { display: inline-block; padding: .3rem .6rem; border-radius: 4px; background: var(--light); text-decoration: none; }
+form.booking { display: grid; gap: .35rem; max-width: 32rem; }
+form.booking.narrow { max-width: 22rem; }
+input, select, textarea, button { font: inherit; padding: .45rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.pair input { width: 100%; }
+button.primary { background: var(--mid); color: #fff; border: 0; border-radius: 4px; padding: .6rem 1rem; margin-top: .6rem; cursor: pointer; }
+button.link { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+form.inline { display: inline; }
+.flash { background: #E2F0D9; border-left: 5px solid #538135; padding: .5rem .8rem; }
+.error { background: #FBE4D5; border-left: 5px solid var(--orange); padding: .5rem .8rem; }
+.field-error { color: #9C2A00; font-size: .9rem; }
+.note { color: var(--grey); font-size: .9rem; }
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+.kpi { background: var(--light); border-radius: 6px; padding: .6rem; text-align: center; color: var(--grey); }
+.kpi span { display: block; font-size: 1.6rem; font-weight: 700; color: var(--blue); }
+.charts { display: grid; grid-template-columns: 1fr; gap: 1rem; } .chart svg { width: 100%; height: auto; }
+.meter { display: inline-block; width: 6rem; height: .6rem; background: #eee; vertical-align: middle; }
+.meter span { display: block; height: 100%; background: var(--mid); }
+.hero { background: var(--light); border-radius: 8px; padding: 1rem 1.2rem; } .lead { font-size: 1.15rem; }
+.check { display: flex; gap: .5rem; align-items: flex-start; font-size: .92rem; }
+tr.total td { font-weight: 700; }
+
+/* wider screens: more columns */
+@media (min-width: 40rem) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .kpis { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 60rem) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .charts { grid-template-columns: 2fr 1fr; }
+}

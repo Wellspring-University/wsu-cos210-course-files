@@ -1,0 +1,14 @@
+{# WSU-COS 210 LabBook | login.html (Practical 9) #}
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="booking narrow" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username</label><input id="username" name="username" autocomplete="username" required>
+  <label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required>
+  <button class="primary">Log in</button>
+</form>
+<p>No account? <a href="{{ url_for('auth.register') }}">Register</a>.</p>
+{% endblock %}

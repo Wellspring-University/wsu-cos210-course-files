@@ -1,0 +1,13 @@
+{# WSU-COS 210 LabBook | register.html (Practical 9) #}
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h1>Create a student account</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="booking narrow" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username (3 to 30: a-z, 0-9, . or _)</label><input id="username" name="username" autocomplete="username" required>
+  <label for="password">Password (at least 10 characters)</label><input id="password" type="password" name="password" autocomplete="new-password" required minlength="10">
+  <button class="primary">Register</button>
+</form>
+{% endblock %}

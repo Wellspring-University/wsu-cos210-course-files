@@ -1,0 +1,33 @@
+{# WSU-COS 210 LabBook | base.html: the layout every page extends (Practical 6) #}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LabBook{% endblock %} | WSU Faculty of Computing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ url_for('pages.index') }}">LabBook</a>
+    <nav>
+      <a href="{{ url_for('pages.index') }}">Resources</a>
+      <a href="{{ url_for('pages.book') }}">Book</a>
+      {% if current_user and current_user.role == 'staff' %}<a href="{{ url_for('dashboard.overview') }}">Dashboard</a>{% endif %}
+      {% if current_user %}
+        <span class="who">{{ current_user.username }} ({{ current_user.role }})</span>
+        <form class="inline" method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">Log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Log in</a> <a href="{{ url_for('auth.register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% for message in get_flashed_messages() %}<p class="flash" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>WSU-COS 210 LabBook &middot; Faculty of Computing, Wellspring University</footer>
+</body>
+</html>

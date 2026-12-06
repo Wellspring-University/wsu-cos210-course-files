@@ -1,0 +1,35 @@
+{# WSU-COS 210 LabBook | book.html: the booking form (Practical 7) #}
+{% extends "base.html" %}
+{% block title %}Book{% endblock %}
+{% block content %}
+<h1>Make a booking</h1>
+{% if errors.form %}<p class="error" role="alert">{{ errors.form }}</p>{% endif %}
+<form class="booking" method="post" action="{{ url_for('pages.book') }}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="resource_id">Resource</label>
+  <select id="resource_id" name="resource_id" required>
+    <option value="">Choose...</option>
+    {% for r in resources %}<option value="{{ r.id }}" {% if form.resource_id == r.id %}selected{% endif %}>{{ r.name }}</option>{% endfor %}
+  </select>
+  {% if errors.resource_id %}<span class="field-error">{{ errors.resource_id }}</span>{% endif %}
+
+  <label for="day">Day</label>
+  <input id="day" type="date" name="day" value="{{ form.day }}" required>
+  {% if errors.day %}<span class="field-error">{{ errors.day }}</span>{% endif %}
+
+  <div class="pair">
+    <div><label for="start">From (hour)</label>
+      <input id="start" type="number" name="start" min="8" max="17" value="{{ form.start }}" required>
+      {% if errors.start %}<span class="field-error">{{ errors.start }}</span>{% endif %}</div>
+    <div><label for="end">To (hour)</label>
+      <input id="end" type="number" name="end" min="9" max="18" value="{{ form.end }}" required>
+      {% if errors.end %}<span class="field-error">{{ errors.end }}</span>{% endif %}</div>
+  </div>
+
+  <label for="purpose">Purpose (optional)</label>
+  <textarea id="purpose" name="purpose" maxlength="200" rows="3">{{ form.purpose }}</textarea>
+  {% if errors.purpose %}<span class="field-error">{{ errors.purpose }}</span>{% endif %}
+
+  <button class="primary">Book</button>
+</form>
+{% endblock %}

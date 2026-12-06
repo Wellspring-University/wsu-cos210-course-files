@@ -1,0 +1,11 @@
+id,kind,name,capacity,needs_training,items
+LAB-A,room,Computing Lab A,40,0,
+LAB-B,room,Computing Lab B,30,0,
+IOT-1,room,IoT Studio,16,0,
+SCOPE-1,equipment,Oscilloscope 1 (2-channel),,1,
+SCOPE-2,equipment,Oscilloscope 2 (4-channel),,1,
+PRINT-3D,equipment,3D Printer,,1,
+PSU-1,equipment,Bench Power Supply,,0,
+UNO-01,kit,Arduino Uno Kit 01,,0,Uno;breadboard;jumper wires;LED pack;USB cable
+UNO-02,kit,Arduino Uno Kit 02,,0,Uno;breadboard;jumper wires;LED pack;USB cable
+ESP-01,kit,ESP32 Kit 01,,0,ESP32 DevKit;breadboard;DHT22;USB cable

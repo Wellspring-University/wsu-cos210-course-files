@@ -1,0 +1,26 @@
+{# WSU-COS 210 LabBook | campaign.html: the Open Lab Week landing page (Practical 11, CS track) #}
+{% extends "base.html" %}
+{% block title %}Open Lab Week{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Open Lab Week</h1>
+  <p class="lead">Build a circuit, print a part, program a robot. Five afternoons of free, hands-on sessions in the Faculty of Computing laboratories.</p>
+  <ul class="ticks"><li>No experience needed</li><li>All parts provided</li><li>Every programme welcome</li></ul>
+</section>
+<form class="booking" method="post" novalidate>
+  <h2>Save your place</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="source" value="{{ source }}">
+  <label for="name">Name</label><input id="name" name="name" value="{{ form.name }}" required>
+  {% if errors.name %}<span class="field-error">{{ errors.name }}</span>{% endif %}
+  <label for="email">E-mail</label><input id="email" type="email" name="email" value="{{ form.email }}" required>
+  {% if errors.email %}<span class="field-error">{{ errors.email }}</span>{% endif %}
+  <label for="programme">Programme</label>
+  <select id="programme" name="programme">{% for p in programmes %}<option {% if form.programme == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select>
+  {% if errors.programme %}<span class="field-error">{{ errors.programme }}</span>{% endif %}
+  <label class="check"><input type="checkbox" name="consent" value="yes"> I agree that the Faculty may keep my name, e-mail and programme to organise Open Lab Week. They are deleted 30 days after the event and never shared.</label>
+  {% if errors.consent %}<span class="field-error">{{ errors.consent }}</span>{% endif %}
+  <button class="primary">Sign up</button>
+</form>
+<p class="note">This page uses no cookies for tracking and no third-party scripts. We count visits per day and per link (poster, WhatsApp, e-mail...), never per person.</p>
+{% endblock %}

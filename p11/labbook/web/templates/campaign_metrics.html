@@ -1,0 +1,15 @@
+{# WSU-COS 210 LabBook | campaign_metrics.html: ethical campaign metrics for staff (Practical 11, CS track) #}
+{% extends "base.html" %}
+{% block title %}Campaign metrics{% endblock %}
+{% block content %}
+<h1>Open Lab Week: campaign metrics</h1>
+<table class="schedule">
+  <thead><tr><th>Source</th><th>Page views</th><th>Sign-ups</th><th>Conversion</th></tr></thead>
+  <tbody>
+  {% for s, v, n, rate in rows %}<tr><td>{{ s }}</td><td>{{ v }}</td><td>{{ n }}</td><td>{{ rate }}</td></tr>{% endfor %}
+  <tr class="total"><td>{{ total[0] }}</td><td>{{ total[1] }}</td><td>{{ total[2] }}</td><td>{{ total[3] }}</td></tr>
+  </tbody>
+</table>
+<p class="note">Counts from 1 to {{ min_cell - 1 }} are shown as &lt;{{ min_cell }}, and a conversion rate only when both counts are at least {{ min_cell }}.
+Sign-ups are deleted {{ retention }} days after the event (<code>flask --app labbook.web purge-signups YYYY-MM-DD</code>).</p>
+{% endblock %}

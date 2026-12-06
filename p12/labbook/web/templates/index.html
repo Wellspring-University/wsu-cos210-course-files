@@ -1,0 +1,24 @@
+{# WSU-COS 210 LabBook | index.html: every resource, grouped by kind (Practical 6) #}
+{% extends "base.html" %}
+{% block title %}Resources{% endblock %}
+{% block content %}
+<h1>Book a laboratory resource</h1>
+<form class="search" method="get">
+  <label for="q">Search by name</label>
+  <input id="q" name="q" value="{{ q }}" placeholder="for example: scope">
+  <button>Search</button>
+</form>
+{% if q %}<p>{{ resources|length }} result(s) for <strong>{{ q }}</strong>.</p>{% endif %}
+<div class="cards">
+{% for r in resources %}
+  <article class="card {{ r.kind }}">
+    <span class="tag">{{ r.kind }}</span>
+    <h2><a href="{{ url_for('pages.resource', rid=r.id) }}">{{ r.name }}</a></h2>
+    <p>{{ r.describe() }}</p>
+    <p class="id">{{ r.id }}</p>
+  </article>
+{% else %}
+  <p>No resources match.</p>
+{% endfor %}
+</div>
+{% endblock %}

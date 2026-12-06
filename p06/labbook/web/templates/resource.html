@@ -1,0 +1,30 @@
+{# WSU-COS 210 LabBook | resource.html: one resource's bookings and free hours on one day (Practical 6) #}
+{% extends "base.html" %}
+{% block title %}{{ resource.name }}{% endblock %}
+{% block content %}
+<h1>{{ resource.name }}</h1>
+<p>{{ resource.describe() }} &middot; most hours per booking: {{ resource.max_hours('student') }} (students), {{ resource.max_hours('staff') }} (staff)</p>
+<form class="day" method="get">
+  <label for="day">Day</label> <input id="day" type="date" name="day" value="{{ day.isoformat() }}"> <button>Show</button>
+</form>
+<h2>Bookings on {{ day.strftime('%A %d %B %Y') }}</h2>
+<table class="schedule">
+  <thead><tr><th>Time</th><th>Booked by</th><th>Purpose</th><th></th></tr></thead>
+  <tbody>
+  {% for b in bookings %}
+    <tr><td>{{ '%02d:00-%02d:00'|format(b.slot.start, b.slot.end) }}</td><td>{{ b.user }}</td><td>{{ b.purpose }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">No bookings yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>Free hours</h2>
+<ul class="free">
+{% for s in free %}
+  <li>{{ '%02d:00'|format(s.start) }}</li>
+{% else %}
+  <li>Fully booked.</li>
+{% endfor %}
+</ul>
+{% endblock %}

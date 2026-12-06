@@ -1,0 +1,23 @@
+{# WSU-COS 210 LabBook | base.html: the layout every page extends (Practical 6) #}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LabBook{% endblock %} | WSU Faculty of Computing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ url_for('pages.index') }}">LabBook</a>
+    <nav>
+      <a href="{{ url_for('pages.index') }}">Resources</a>
+      <span class="who">Using as: {{ current_user.username }}</span>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>WSU-COS 210 LabBook &middot; Faculty of Computing, Wellspring University</footer>
+</body>
+</html>
