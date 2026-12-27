@@ -1,0 +1,9 @@
+# Keep the course files' line endings, so Git on Windows does not warn "LF will be replaced by CRLF".
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary
+*.docx binary
+*.db binary
+*.sqlite binary
