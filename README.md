@@ -10,7 +10,7 @@ semester you build **LabBook**, a booking system for the faculty's laboratories,
 Download them as a ZIP (green **Code** button, then **Download ZIP**) or, once you have Git installed:
 
 ```bash
-git clone <this repository's URL>
+git clone https://github.com/Wellspring-University/wsu-cos210-course-files cos210
 ```
 
 ## What is here
